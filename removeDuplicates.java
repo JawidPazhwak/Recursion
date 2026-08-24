@@ -6,6 +6,8 @@ public class removeDuplicates {
         r.remove(str, result,0);
         System.out.println();
         r.removeAdj(str, 0);
+        System.out.println();
+        System.out.println(r.removeAlladj(str));
     }
     public void remove(String str, boolean[] result, int a){
         if(a == str.length()){
@@ -26,7 +28,21 @@ public class removeDuplicates {
         }
         removeAdj(str, a+1);
     }
-    public void removeAlladj(String str, int a){
-        
+    public String removeAlladj(String str){
+        String result = "";
+        for(int i = 0; i < str.length(); i ++){
+            boolean repeated = false;
+            while(i + 1 < str.length() && str.charAt(i) == str.charAt(i + 1)){
+                repeated = true;
+                i ++;
+            }
+            if(!repeated){
+                result += str.charAt(i);
+            }
+        }
+        if(result.equals(str)){
+            return result;
+        }
+        return removeAlladj(result);
     }
 }
